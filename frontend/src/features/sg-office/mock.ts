@@ -237,7 +237,7 @@ function findRiding(studentId: string, date: string) {
 /** A student by university ID: a rider on any line (made-up ones too) or a known student. */
 function findStudentId(identifier: string, date: string): string | null {
   const known = mockStudentRecords().find((student) => student.identifier === identifier);
-  if (known) return known.id;
+  if (known) return known.riderType === "student" ? known.id : null;
   for (const line of allMockLines()) {
     const rider = mockRidersOf(line, date).find((item) => item.identifier === identifier);
     if (rider) return rider.studentId;
