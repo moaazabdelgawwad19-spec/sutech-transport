@@ -339,7 +339,9 @@ export function mockAnnouncementsFor(
   user: { id: string; role: Role },
   language: string,
 ): Announcement[] {
-  const all = mockAnnouncements(language, user.role !== Role.Parent);
+  const all = mockAnnouncements(language, user.role !== Role.Parent).filter(
+    (item) => user.role !== Role.Employee || item.announcement_id !== "ann_payment_methods",
+  );
   const lineOf = (studentId: string) => {
     const booking = bookingOnDate(studentId, todayInCairo());
     return booking && SEAT_STATUSES.includes(booking.status) ? booking.lineId : null;
