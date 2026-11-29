@@ -231,6 +231,7 @@ function toDeskRequest(owned: Owned, language: string, now: number, role: Role):
     stage: stageOf(statusAt(request, now)),
     student: {
       student_id: studentId,
+      rider_type: student?.riderType ?? "student",
       name: student ? localized(language, student.nameAr, student.nameEn) : studentId,
       identifier: student?.identifier ?? "",
       phone: student?.phone ?? "",

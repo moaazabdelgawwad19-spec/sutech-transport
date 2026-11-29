@@ -82,6 +82,8 @@ const REQUEST_KINDS = [
 /** The student behind a request, as the office needs them. */
 const requestStudentSchema = z.object({
   student_id: z.string(),
+  /** A student or a staff member: staff have a staff ID and a department, not a university ID. */
+  rider_type: z.enum(["student", "employee"]),
   name: z.string(),
   identifier: z.string(),
   phone: z.string(),

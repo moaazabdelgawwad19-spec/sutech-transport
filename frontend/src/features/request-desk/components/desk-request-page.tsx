@@ -92,20 +92,21 @@ export function DeskRequestPage({
 function StudentCard({ desk }: { desk: DeskRequest }) {
   const t = useTranslations("desk.requests.detail");
   const { student } = desk;
+  const isStaff = student.rider_type === "employee";
   return (
     <Card>
-      <CardHeader title={t("student")} headingLevel={2} />
+      <CardHeader title={isStaff ? t("staff") : t("student")} headingLevel={2} />
       <CardBody>
         <dl className="flex flex-col gap-4">
           <Fact label={t("name")}>{student.name}</Fact>
-          <Fact label={t("identifier")}>
+          <Fact label={isStaff ? t("identifierStaff") : t("identifier")}>
             <bdi>{student.identifier}</bdi>
           </Fact>
           <Fact label={t("phone")}>
             <CallLink name={student.name} phone={student.phone} />
           </Fact>
           {student.faculty ? (
-            <Fact label={t("faculty")}>
+            <Fact label={isStaff ? t("department") : t("faculty")}>
               {student.level
                 ? t("facultyLevel", { faculty: student.faculty, level: student.level })
                 : student.faculty}

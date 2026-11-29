@@ -24,6 +24,8 @@ export const forwardedComplaintSchema = z.object({
   /** The complaint as the student sent it, with its history. */
   request: studentRequestSchema,
   student: z.object({
+    /** A student or a staff member: staff have a staff ID and a department, not a university ID. */
+    rider_type: z.enum(["student", "employee"]),
     name: z.string(),
     identifier: z.string(),
     phone: z.string(),

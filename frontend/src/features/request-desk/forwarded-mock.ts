@@ -68,6 +68,7 @@ function toForwarded(found: Found, language: string, now: number): ForwardedComp
     to: forward.to,
     request: toStudentRequest(request, language, now),
     student: {
+      rider_type: student?.riderType ?? "student",
       name: student ? localized(language, student.nameAr, student.nameEn) : studentId,
       identifier: student?.identifier ?? "",
       phone: student?.phone ?? "",

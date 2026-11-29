@@ -21872,6 +21872,13 @@
                         "student_id": {
                           "type": "string"
                         },
+                        "rider_type": {
+                          "type": "string",
+                          "enum": [
+                            "student",
+                            "employee"
+                          ]
+                        },
                         "name": {
                           "type": "string"
                         },
@@ -21946,6 +21953,7 @@
                       },
                       "required": [
                         "student_id",
+                        "rider_type",
                         "name",
                         "identifier",
                         "phone",
@@ -23037,6 +23045,13 @@
                         "student_id": {
                           "type": "string"
                         },
+                        "rider_type": {
+                          "type": "string",
+                          "enum": [
+                            "student",
+                            "employee"
+                          ]
+                        },
                         "name": {
                           "type": "string"
                         },
@@ -23111,6 +23126,7 @@
                       },
                       "required": [
                         "student_id",
+                        "rider_type",
                         "name",
                         "identifier",
                         "phone",
@@ -24258,6 +24274,13 @@
                           "student": {
                             "type": "object",
                             "properties": {
+                              "rider_type": {
+                                "type": "string",
+                                "enum": [
+                                  "student",
+                                  "employee"
+                                ]
+                              },
                               "name": {
                                 "type": "string"
                               },
@@ -24287,6 +24310,7 @@
                               }
                             },
                             "required": [
+                              "rider_type",
                               "name",
                               "identifier",
                               "phone",
@@ -25268,6 +25292,13 @@
                     "student": {
                       "type": "object",
                       "properties": {
+                        "rider_type": {
+                          "type": "string",
+                          "enum": [
+                            "student",
+                            "employee"
+                          ]
+                        },
                         "name": {
                           "type": "string"
                         },
@@ -25297,6 +25328,7 @@
                         }
                       },
                       "required": [
+                        "rider_type",
                         "name",
                         "identifier",
                         "phone",
@@ -26279,6 +26311,13 @@
                     "student": {
                       "type": "object",
                       "properties": {
+                        "rider_type": {
+                          "type": "string",
+                          "enum": [
+                            "student",
+                            "employee"
+                          ]
+                        },
                         "name": {
                           "type": "string"
                         },
@@ -26308,6 +26347,7 @@
                         }
                       },
                       "required": [
+                        "rider_type",
                         "name",
                         "identifier",
                         "phone",
