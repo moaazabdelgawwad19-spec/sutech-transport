@@ -2,6 +2,7 @@
 
 import { Hourglass, IdCard, Info, RotateCw, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
@@ -12,7 +13,7 @@ import { getMySubscription } from "@/features/subscriptions/api";
 import { SubscriptionStatus } from "@/features/subscriptions/schema";
 import { ClientErrorCode, isApiError } from "@/lib/api/errors";
 import { AsyncStatus, useAsync } from "@/lib/hooks/use-async";
-import { readSavedCard } from "../saved-card";
+import { readSavedCard, saveCard } from "../saved-card";
 import { DigitalCard } from "./digital-card";
 import { SavedCardView } from "./saved-card-view";
 import { CardLoadState, useRotatingCard } from "./use-rotating-card";
@@ -20,7 +21,13 @@ import { CardLoadState, useRotatingCard } from "./use-rotating-card";
 /** The digital bus pass. Locked until the subscription is active. */
 export function CardPage() {
   const t = useTranslations();
+  const isEmployee = useIsEmployee();
   const { state, card, error, isRefreshing, reload } = useRotatingCard();
+
+  // Keep the card's details for the offline page, with whether it is a staff member's.
+  useEffect(() => {
+    if (card) saveCard(card, isEmployee);
+  }, [card, isEmployee]);
 
   return (
     <div className="flex flex-col gap-6">

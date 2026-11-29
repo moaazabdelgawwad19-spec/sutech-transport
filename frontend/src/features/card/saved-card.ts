@@ -14,16 +14,19 @@ const savedCardSchema = z.object({
   line: z.string(),
   stop: z.string(),
   valid_until: z.string(),
+  /** Staff have a staff ID, not a university ID: the offline page words the label to match. */
+  is_staff: z.boolean().optional(),
 });
 export type SavedCard = z.infer<typeof savedCardSchema>;
 
-export function saveCard(card: StudentCard): void {
+export function saveCard(card: StudentCard, isStaff: boolean): void {
   const saved: SavedCard = {
     name: card.student.name,
     identifier: card.student.identifier,
     line: `${card.line.code} · ${card.line.name}`,
     stop: card.stop.name,
     valid_until: card.valid_until,
+    is_staff: isStaff,
   };
   try {
     window.localStorage.setItem(SAVED_CARD_KEY, JSON.stringify(saved));
@@ -47,4 +50,4 @@ export function readSavedCard(): SavedCard | null {
  * Runs inline on the offline page, which works with no scripts cached: fills the saved card's
  * fields (elements with data-saved-card="name" and so on) and shows its section.
  */
-export const OFFLINE_CARD_SCRIPT = `(function(){try{var c=JSON.parse(localStorage.getItem("${SAVED_CARD_KEY}")||"null");if(!c||!c.name)return;var s=document.getElementById("saved-card");if(!s)return;s.querySelectorAll("[data-saved-card]").forEach(function(e){var v=c[e.getAttribute("data-saved-card")];if(typeof v==="string")e.textContent=v;});s.hidden=false;}catch(e){}})();`;
+export const OFFLINE_CARD_SCRIPT = `(function(){try{var c=JSON.parse(localStorage.getItem("${SAVED_CARD_KEY}")||"null");if(!c||!c.name)return;var s=document.getElementById("saved-card");if(!s)return;s.querySelectorAll("[data-saved-card]").forEach(function(e){var v=c[e.getAttribute("data-saved-card")];if(typeof v==="string")e.textContent=v;});if(c.is_staff){s.querySelectorAll("[data-label-staff]").forEach(function(e){e.textContent=e.getAttribute("data-label-staff");});}s.hidden=false;}catch(e){}})();`;

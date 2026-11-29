@@ -44,8 +44,13 @@ export function SavedCardView({ card, isStaff }: { card?: SavedCard; isStaff?: b
       <dl className="flex flex-col divide-y divide-line">
         {FIELDS.map((field) => (
           <div key={field} className="flex flex-wrap justify-between gap-2 py-2">
-            <dt className="text-body-sm text-ink-muted">
-              {field === "identifier" && isStaff ? tCard("identifierStaff") : t(LABEL_KEYS[field])}
+            <dt
+              className="text-body-sm text-ink-muted"
+              data-label-staff={field === "identifier" ? tCard("identifierStaff") : undefined}
+            >
+              {field === "identifier" && (isStaff ?? card?.is_staff)
+                ? tCard("identifierStaff")
+                : t(LABEL_KEYS[field])}
             </dt>
             <dd className="text-body-sm font-bold text-ink-strong" data-saved-card={field}>
               <bdi>{card?.[field] ?? ""}</bdi>
